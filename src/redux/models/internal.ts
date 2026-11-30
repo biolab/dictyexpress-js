@@ -137,6 +137,8 @@ export type EnhancedGOEnrichmentJson = {
     tree: {
         [aspectSlug: string]: GOEnrichmentRow[];
     };
+    // Benjamini-Hochberg adjusted p-values by term (GO service only).
+    fdr?: { [goTermId: string]: number };
 } & Omit<GOEnrichmentJson, 'tree'>;
 
 export type GOEnrichmentRow = {
@@ -144,10 +146,12 @@ export type GOEnrichmentRow = {
     children?: GOEnrichmentRow[];
     score_percentage: number;
     gene_associations: string[];
+    fdr?: number;
 } & Omit<GOEnrichmentNode, 'children'>;
 
 export type GOEnrichmentTerm = {
     p_value: GOEnrichmentNode['pval'];
+    fdr?: number;
     score: GOEnrichmentNode['score'];
     selected_gene_associations_number: GOEnrichmentNode['matched'];
     selected_gene_associations_names?: string[];

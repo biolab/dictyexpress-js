@@ -198,7 +198,7 @@ describe('gOEnrichment', () => {
                 'Gene Ontology Enrichment Analysis/caption.txt',
                 (exportFile) => {
                     expect(exportFile?.content).toContain(
-                        'Identified significantly enriched Gene Ontology terms',
+                        'Gene Ontology terms with an unadjusted upper-tail hypergeometric p-value',
                     );
                 },
             );

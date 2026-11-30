@@ -139,12 +139,12 @@ export const goEnrichmentInfo: ReactNode = (
             frequent in your list.
         </p>
         <p>
-            The <b>p-value</b> column gives the probability of seeing <b>exactly</b> the observed
+            The <b>p-value</b> column gives the probability of seeing <b>at least</b> the observed
             number of matches when drawing the same number of annotated genes at random from the
-            background. For example, if five of six genes match, the value counts exactly five
-            matches. A conventional enrichment test would also count six. The filter keeps values at
-            or below the chosen threshold. These values have no correction for testing multiple
-            terms. Use the score and matching genes to interpret each row.
+            background (one-sided hypergeometric test). The filter keeps p-values at or below the
+            chosen threshold. The <b>FDR</b> column adjusts the p-values for testing many terms
+            (Benjamini-Hochberg, over all terms that contain at least one of your genes). Terms
+            share genes, so treat FDR values as a guide rather than independent tests.
         </p>
         <p>
             <b>How to use</b>

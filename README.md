@@ -1,6 +1,26 @@
 # DictyExpress frontend
 
-The dictyExpress web client uses React, TypeScript and Vite.
+dictyExpress is an interactive web application for *Dictyostelium* gene expression. It links
+curated bulk RNA-seq time courses and comparisons with a developmental single-cell atlas: select
+genes in a bulk view to see them in single cells, or select cells to rank their marker genes and
+follow them back to bulk profiles. This repository holds the web client (React, TypeScript, Vite).
+The services for gene similarity, GO enrichment and cell markers are in
+[dictyexpress-lambdas](https://github.com/biolab/dictyexpress-lambdas).
+
+## Use
+
+-   Public application: <https://app.dictyexpress.org/> (no account needed).
+-   Tutorial: open the application and click **Tutorial** in the top bar. The 27 steps follow
+    *ecmA* from bulk profiles into the single-cell atlas, select genes from a bulk contrast,
+    rank markers of selected cells and end with bookmarks and export.
+-   The info button in each panel header explains its plots, statistics and controls.
+-   Bookmarks save the datasets, genes, panel settings, selected cells and marker comparison;
+    **Export** downloads all figures and tables as a ZIP archive.
+
+## Configuration
+
+`public/config.js` (copied to `build/config.js`) sets the back-end and service URLs. Without the
+service URLs the bulk panels fall back to the Resolwe processes and marker ranking is unavailable.
 
 ## Install and run
 
@@ -43,11 +63,13 @@ Runs the TypeScript compiler and lint checks.
 
 ### `yarn test`
 
-Launches the test runner in the interactive watch mode.<br />
+Runs the unit and integration tests (Vitest). On Node.js 22 or later, run them with
+`NODE_OPTIONS=--no-experimental-webstorage` so Node's built-in `localStorage` does not hide
+jsdom's. CI (`.github/workflows/ci.yml`) runs lint, tests and the production build on every push.
 
 ### `yarn e2e:debug`
 
-Assuming locally running web site (using `yarn start` or `yarn serve`). On Windows git-bash is assumed.
+End-to-end tests (Playwright, Python) for the login flow need an account. Assuming locally running web site (using `yarn start` or `yarn serve`). On Windows git-bash is assumed.
 
 ```
 # Headed with inspector
