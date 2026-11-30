@@ -5,6 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## 1.4.0
+
+### Added
+
+-   Gene Ontology Enrichment shows a Benjamini-Hochberg FDR column when the GO service provides it.
+
+### Changed
+
+-   Gene Ontology Enrichment p-values are upper-tail hypergeometric probabilities (P(X >= k)),
+    computed by the GO service; the help text and export caption describe the test.
+
 ## 1.3.0
 
 ### Added

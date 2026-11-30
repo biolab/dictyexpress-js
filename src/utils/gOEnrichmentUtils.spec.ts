@@ -99,4 +99,17 @@ describe('gOEnrichmentUtils', () => {
 
         expect(result).toEqual(expected);
     });
+
+    it('copies FDR values from the GO service onto rows and terms', async () => {
+        const json = generateGeneOntologyStorageJson(genes.map((gene) => gene.feature_id));
+        const termId = json.tree.BP[0].term_id;
+        json.fdr = { [termId]: 0.042 };
+        appendMissingAttributesToJson(json, 'A', 'A');
+
+        expect(json.tree.BP[0].fdr).toEqual(0.042);
+        expect(json.tree.BP[1].fdr).toBeUndefined();
+
+        const table = await ontologyJsonToTermsTable(json, AspectValue.bp);
+        expect(table.find((term) => term.term_id === termId)?.fdr).toEqual(0.042);
+    });
 });

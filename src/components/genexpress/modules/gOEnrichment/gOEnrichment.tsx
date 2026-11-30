@@ -124,8 +124,9 @@ const GOEnrichment = ({
         const geneType = highlightedGenes.length > 0 ? 'highlighted' : 'selected';
 
         return `
-Identified significantly enriched Gene Ontology terms (p-value < ${pValueThreshold})
-for ${geneType} genes (${genes}).
+Gene Ontology terms with an unadjusted upper-tail hypergeometric p-value of at most
+${pValueThreshold} for ${geneType} genes (${genes}). The FDR column gives
+Benjamini-Hochberg adjusted p-values over all terms with at least one of the genes.
 
 Tables ${termTables} are sorted by p-value.
 A list of all gene associations for each term is available in a separate file - all_associations.tsv.
@@ -279,6 +280,14 @@ A list of all gene associations for each term is available in a separate file - 
                     sort: getSort('pval'),
                     valueFormatter: ({ value }: ValueFormatterParams): string =>
                         formatNumber(value, 'long'),
+                },
+                {
+                    field: 'fdr',
+                    headerName: 'FDR',
+                    width: 85,
+                    sort: getSort('fdr'),
+                    valueFormatter: ({ value }: ValueFormatterParams): string =>
+                        value == null ? '' : formatNumber(value, 'long'),
                 },
                 {
                     field: 'score',

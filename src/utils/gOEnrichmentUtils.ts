@@ -37,6 +37,7 @@ export const appendMissingAttributesToJson = (
             item.species = species;
             item.score_percentage = (item.score * 100) / maxScore;
             item.gene_associations = gOEnrichmentJson.gene_associations[item.term_id];
+            item.fdr = gOEnrichmentJson.fdr?.[item.term_id];
             item.collapsed = false;
         });
     });
@@ -91,6 +92,7 @@ export const ontologyJsonToTermsTable = async (
     let table: GOEnrichmentTerm[] = _.map(uniqueTerms, (row) => {
         return {
             p_value: row.pval,
+            fdr: row.fdr,
             score: row.score,
             selected_gene_associations_number: row.matched,
             all_gene_associations_number: row.total,
