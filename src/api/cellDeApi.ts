@@ -15,6 +15,8 @@ export type CellDeResponse = {
     test: string;
     n_selected: number;
     n_reference: number;
+    block?: 'time' | null;
+    blocks?: { name: string; n_selected: number; n_reference: number; used: boolean }[];
     genes: string[];
     symbols: string[];
     log2_fold_change: number[];
@@ -38,17 +40,19 @@ export const isCellDeEnabled = (): boolean =>
 
 /**
  * Differential expression of the selected single cells vs reference cells of the same strain
- * (all other cells when `reference` is omitted).
+ * (all other cells when `reference` is omitted), within each time point with `block: 'time'`.
  */
 export const compareCells = async ({
     strain,
     cells,
     reference,
+    block,
     minLog2FoldChange,
 }: {
     strain: string;
     cells: number[];
     reference?: number[];
+    block?: 'time';
     /** Replicate TREAT threshold; service default is 1 (twofold), 0 tests against zero. */
     minLog2FoldChange?: number;
 }): Promise<CellDeResponse> => {
@@ -65,6 +69,7 @@ export const compareCells = async ({
             strain,
             cells,
             ...(reference != null && { reference }),
+            ...(block != null && { block }),
             ...(minLog2FoldChange != null && { min_log2_fold_change: minLog2FoldChange }),
         }),
     );

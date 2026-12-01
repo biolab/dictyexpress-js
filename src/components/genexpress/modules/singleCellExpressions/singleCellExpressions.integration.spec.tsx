@@ -841,7 +841,7 @@ describe('SingleCellExpressions integration', () => {
             });
         });
 
-        it('restores the selected cells and runs the bookmarked comparison again', async () => {
+        it('runs an old same-time bookmark again with its pooled reference', async () => {
             customRender(<SingleCellExpressions />, { initialState });
             await screen.findByText('100 cells');
 
@@ -849,7 +849,7 @@ describe('SingleCellExpressions integration', () => {
 
             expect(await screen.findByText('3 cells selected')).toBeInTheDocument();
             await waitFor(() => expect(compareCells).toHaveBeenCalledTimes(1));
-            // Same time points: every cell at the selected cells' times (1h, 2h).
+            // Pooled same time points: every cell at the selected cells' times (1h, 2h).
             const sameTime = Array.from({ length: nCells }, (_, i) => i).filter(
                 (i) => i % 4 === 1 || i % 4 === 2,
             );
@@ -864,6 +864,26 @@ describe('SingleCellExpressions integration', () => {
             await validateCreateStateRequest((bookmarkState) => {
                 expect(bookmarkState.SingleCell).toMatchObject(bookmark.state.SingleCell);
             });
+        });
+
+        it('runs a within-time bookmark as a blocked comparison', async () => {
+            bookmark.state.SingleCell.markersComparison.reference = 'withinTime';
+            try {
+                customRender(<SingleCellExpressions />, { initialState });
+                await screen.findByText('100 cells');
+
+                await act(() => loadBookmarkedState('bookmark-id', vi.fn()));
+
+                await waitFor(() => expect(compareCells).toHaveBeenCalledTimes(1));
+                expect(compareCells).toHaveBeenCalledWith({
+                    strain: 'AX4',
+                    cells: [1, 2, 5],
+                    reference: undefined,
+                    block: 'time',
+                });
+            } finally {
+                bookmark.state.SingleCell.markersComparison.reference = 'sameTime';
+            }
         });
     });
 });

@@ -41,15 +41,23 @@ const result: CellDeResponse = {
 
 describe('cellSelectionDifferentialExpression', () => {
     it('names the marker ranking briefly and describes it fully in the message', () => {
-        expect(getCellSelectionName('AX4', 'sameTime', 3412)).toBe(
+        expect(getCellSelectionName('AX4', 'withinTime', 3412)).toBe(
             'Markers: 3,412 AX4 cells vs same time points',
+        );
+        expect(getCellSelectionName('AX4', 'sameTime', 3412)).toBe(
+            'Markers: 3,412 AX4 cells vs same time points (pooled)',
         );
         expect(getCellSelectionName('acaA-', 'rest', 10)).toBe(
             'Markers: 10 acaA- cells vs all other cells',
         );
+        expect(getCellSelectionMessage('AX4', 'withinTime', 3412, 20878)).toBe(
+            'Ranked markers of 3,412 selected cells against 20,878 AX4 cells from the same ' +
+                'time points, compared within each time point. The result is in Differential ' +
+                'expression.',
+        );
         expect(getCellSelectionMessage('AX4', 'sameTime', 3412, 20878)).toBe(
             'Ranked markers of 3,412 selected cells against 20,878 AX4 cells from the same ' +
-                'time points. The result is in Differential expression.',
+                'time points, pooled. The result is in Differential expression.',
         );
     });
 
@@ -130,7 +138,7 @@ describe('cellSelectionDifferentialExpression', () => {
         // Largest p over the regions; untested in any region stays untested.
         expect(shared.replicate_pvalue).toEqual([0.02, null, 1, 0.05]);
         expect(shared.n_selected).toBe(2 * result.n_selected);
-        expect(getSharedMarkersName('AX4', 'sameTime', [3969, 1171])).toBe(
+        expect(getSharedMarkersName('AX4', 'withinTime', [3969, 1171])).toBe(
             'Shared markers: 2 regions (3,969 + 1,171 AX4 cells) vs same time points',
         );
     });

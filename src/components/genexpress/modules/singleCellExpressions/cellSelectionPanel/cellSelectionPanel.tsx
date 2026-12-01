@@ -38,7 +38,7 @@ const CellSelectionPanel = ({
     scope = 'combined',
     onScopeChange,
 }: CellSelectionPanelProps): ReactElement | null => {
-    const [reference, setReference] = useState<CellSelectionReference>('sameTime');
+    const [reference, setReference] = useState<CellSelectionReference>('withinTime');
     const chosenReference = hasSameTimeReference ? reference : 'rest';
 
     if (selectedCount === 0) {
@@ -75,17 +75,17 @@ const CellSelectionPanel = ({
                         <Tooltip
                             title={
                                 hasSameTimeReference
-                                    ? "Other cells from the time points of the selected cells, so developmental time doesn't dominate the ranking"
+                                    ? "Each selected cell is compared only with unselected cells collected at its own time point, so developmental time doesn't drive the ranking"
                                     : 'The selection holds every cell of its time points, so no other cells are left to compare with'
                             }
                         >
                             <span>
                                 <CompareButton
                                     size="small"
-                                    $primary={chosenReference === 'sameTime'}
-                                    aria-pressed={chosenReference === 'sameTime'}
+                                    $primary={chosenReference === 'withinTime'}
+                                    aria-pressed={chosenReference === 'withinTime'}
                                     disabled={isComparing || !hasSameTimeReference}
-                                    onClick={() => setReference('sameTime')}
+                                    onClick={() => setReference('withinTime')}
                                 >
                                     Same time points
                                 </CompareButton>
