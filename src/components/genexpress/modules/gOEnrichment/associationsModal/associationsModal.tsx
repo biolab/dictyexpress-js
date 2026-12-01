@@ -143,7 +143,7 @@ const GOEnrichmentAssociationsModal = ({
                         <TermName>{gOEnrichmentRow.term_name}</TermName>
                         <Tooltip title="Open in AmiGO">
                             <AmigoLink
-                                href={`http://amigo.geneontology.org/amigo/term/${gOEnrichmentRow.term_id}`}
+                                href={`https://amigo.geneontology.org/amigo/term/${gOEnrichmentRow.term_id}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >

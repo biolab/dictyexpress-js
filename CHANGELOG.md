@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## 1.5.1
+
+### Fixed
+
+-   Open in dictyBase links use https; dictyBase no longer serves gene pages over http.
+-   GO term links to AmiGO use https.
+
 ## 1.5.0
 
 ### Changed

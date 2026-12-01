@@ -61,7 +61,7 @@ exports[`geneInformation > should render as default snapshot 1`] = `
         class="sc-iKTcqh cRJFCK"
       >
         <a
-          href="http://dictybase.org/gene/0"
+          href="https://dictybase.org/gene/0"
           rel="noopener noreferrer"
           target="_blank"
         >

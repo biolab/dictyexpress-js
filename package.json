@@ -1,6 +1,6 @@
 {
     "name": "dicty-express",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "private": true,
     "dependencies": {
         "@genialis/resolwe": "17.2.0",
