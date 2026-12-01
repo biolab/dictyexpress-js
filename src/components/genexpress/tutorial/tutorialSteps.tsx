@@ -407,9 +407,9 @@ export const tutorialSteps: Step[] = [
                 <br />
                 <br />
                 <b>Keep "Same time points" and click "Go"</b> to compare them with the other cells
-                collected at the same time points. This helps reduce differences due to
-                developmental time. The comparison includes all other cell types at those times, and
-                the ranking may take a moment.
+                collected at the same time points, each time point on its own. This keeps
+                differences due to developmental time out of the ranking. The comparison includes
+                all other cell types at those times, and the ranking may take a moment.
             </>
         ),
         title: 'Find Markers',

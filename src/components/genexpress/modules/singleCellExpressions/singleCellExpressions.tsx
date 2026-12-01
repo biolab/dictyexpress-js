@@ -434,7 +434,7 @@ const SingleCellExpressions = ({
     );
 
     /**
-     * Test each region against the unselected cells (of its own time points, for 'sameTime') and
+     * Test each region against the unselected cells (of its own time points, unless 'rest') and
      * show the genes that differ the same way in every region.
      */
     const runSharedMarkersComparison = useCallback(
@@ -447,9 +447,9 @@ const SingleCellExpressions = ({
             const selected = new Set(cells);
             const referenceFor = (region: number[]): number[] => {
                 const times =
-                    reference === 'sameTime'
-                        ? new Set(region.map((id) => umapCoordinates[id].time))
-                        : null;
+                    reference === 'rest'
+                        ? null
+                        : new Set(region.map((id) => umapCoordinates[id].time));
                 return umapCoordinates
                     .map((cell, index) => ({ cell, index }))
                     .filter(
@@ -464,7 +464,12 @@ const SingleCellExpressions = ({
                 setIsComparingCells(true);
                 const results = await Promise.all(
                     regions.map((region) =>
-                        compareCells({ strain, cells: region, reference: referenceFor(region) }),
+                        compareCells({
+                            strain,
+                            cells: region,
+                            reference: referenceFor(region),
+                            ...(reference === 'withinTime' && { block: 'time' as const }),
+                        }),
                     ),
                 );
                 const combined = combineRegionResults(results);
@@ -511,7 +516,12 @@ const SingleCellExpressions = ({
 
             try {
                 setIsComparingCells(true);
-                const result = await compareCells({ strain, cells, reference: referenceCells });
+                const result = await compareCells({
+                    strain,
+                    cells,
+                    reference: referenceCells,
+                    ...(reference === 'withinTime' && { block: 'time' as const }),
+                });
                 const name = getCellSelectionName(strain, reference, result.n_selected);
                 dispatch(
                     differentialExpressionCellSelectionResultAdded(

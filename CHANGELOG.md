@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## 1.5.0
+
+### Changed
+
+-   Cell markers: Same time points compares the selected cells within each time point (services
+    release 3.2), so developmental time no longer drives the ranking. Bookmarks saved earlier rerun
+    their pooled comparison and are labelled "same time points (pooled)".
+-   Help text and tutorial describe the comparison within time points.
+
 ## 1.4.0
 
 ### Added

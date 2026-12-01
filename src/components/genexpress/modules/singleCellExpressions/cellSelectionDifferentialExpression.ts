@@ -12,7 +12,8 @@ const LOGFC_THRESHOLD = 1;
 // Cohen's conventional "large" effect.
 const EFFECT_SIZE_THRESHOLD = 0.8;
 
-export type CellSelectionReference = 'sameTime' | 'rest';
+// sameTime pools the reference; kept for old bookmarks.
+export type CellSelectionReference = 'withinTime' | 'sameTime' | 'rest';
 // Pooled: the selected cells as one group. Shared: each region of the selection on its own,
 // keeping genes that differ the same way in every region.
 export type CellSelectionScope = 'combined' | 'shared';
@@ -20,8 +21,15 @@ export type CellSelectionScope = 'combined' | 'shared';
 const formatCount = (count: number): string => count.toLocaleString('en-US');
 
 const REFERENCE_NAMES: Record<CellSelectionReference, string> = {
-    sameTime: 'same time points',
+    withinTime: 'same time points',
+    sameTime: 'same time points (pooled)',
     rest: 'all other cells',
+};
+
+const REGION_REFERENCES: Record<CellSelectionReference, string> = {
+    withinTime: 'unselected cells from its own time points, compared within each time point',
+    sameTime: 'unselected cells from its own time points, pooled',
+    rest: 'all unselected cells',
 };
 
 /** Short enough to read in the differential expression dropdown. */
@@ -42,11 +50,7 @@ export const getSharedMarkersMessage = (
     reference: CellSelectionReference,
     regionSizes: number[],
 ): string =>
-    `Ranked markers shared by all ${regionSizes.length} selected regions, each against ${
-        reference === 'sameTime'
-            ? 'unselected cells from its own time points'
-            : 'all unselected cells'
-    }. The result is in Differential expression.`;
+    `Ranked markers shared by all ${regionSizes.length} selected regions, each against ${REGION_REFERENCES[reference]}. The result is in Differential expression.`;
 
 export const getCellSelectionMessage = (
     strain: string,
@@ -54,10 +58,11 @@ export const getCellSelectionMessage = (
     nSelected: number,
     nReference: number,
 ): string => {
-    const referenceCells =
-        reference === 'sameTime'
-            ? `${formatCount(nReference)} ${strain} cells from the same time points`
-            : `all ${formatCount(nReference)} other ${strain} cells`;
+    const referenceCells = {
+        withinTime: `${formatCount(nReference)} ${strain} cells from the same time points, compared within each time point`,
+        sameTime: `${formatCount(nReference)} ${strain} cells from the same time points, pooled`,
+        rest: `all ${formatCount(nReference)} other ${strain} cells`,
+    }[reference];
     return `Ranked markers of ${formatCount(nSelected)} selected cells against ${referenceCells}. The result is in Differential expression.`;
 };
 

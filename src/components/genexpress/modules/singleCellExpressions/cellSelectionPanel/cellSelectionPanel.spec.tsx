@@ -28,7 +28,7 @@ describe('CellSelectionPanel', () => {
         fireEvent.click(screen.getByRole('button', { name: 'All other cells' }));
         expect(onCompare).toHaveBeenCalledTimes(1);
         fireEvent.click(screen.getByRole('button', { name: 'Go' }));
-        expect(onCompare.mock.calls).toEqual([['sameTime'], ['rest']]);
+        expect(onCompare.mock.calls).toEqual([['withinTime'], ['rest']]);
     });
 
     it('disables same time points when the selection holds whole time points', () => {
