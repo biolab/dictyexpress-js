@@ -12,6 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   Open in dictyBase links use https; dictyBase no longer serves gene pages over http.
 -   GO term links to AmiGO use https.
 
+### Changed
+
+-   Single-Cell Expression help cites the published dataset (Katoh-Kurasawa et al., Communications
+    Biology 2026; GEO GSE305468) instead of the note that details will follow publication.
+
 ## 1.5.0
 
 ### Changed

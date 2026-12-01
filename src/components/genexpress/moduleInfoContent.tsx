@@ -236,8 +236,19 @@ export const singleCellInfo: ReactNode = (
             </li>
         </ul>
         <p>
-            <b>Contact:</b> <a href="mailto:gadi@bcm.edu">gadi@bcm.edu</a> for questions. Additional
-            dataset details will be available upon manuscript publication.
+            <b>Source:</b>{' '}
+            <a href="https://doi.org/10.1038/s42003-026-09806-5" target="_blank" rel="noreferrer">
+                Katoh-Kurasawa et al., Communications Biology, 2026
+            </a>
+            ; GEO accession{' '}
+            <a
+                href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305468"
+                target="_blank"
+                rel="noreferrer"
+            >
+                GSE305468
+            </a>
+            .
         </p>
     </div>
 );
