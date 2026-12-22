@@ -40,4 +40,5 @@ jobs:
           # Ensures that index.html is copied during rollbacks
           touch build/index.html
           aws s3 sync --delete --exclude "config.js" "build/" "s3://${S3_BUCKET}/"
-
+          # Browsers revalidate index.html on every load
+          aws s3 cp "build/index.html" "s3://${S3_BUCKET}/index.html" --cache-control "no-cache" --content-type "text/html"
