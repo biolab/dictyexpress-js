@@ -360,7 +360,7 @@ export const tutorialSteps: Step[] = [
         ),
         title: 'Gene Ontology Enrichment',
     },
-    // Step 18: Choose the lasso tool (interactive)
+    // Step 18: Make sure the lasso tool is chosen (interactive)
     {
         target: TUTORIAL_TARGETS.singleCellModule,
         content: (
@@ -375,7 +375,8 @@ export const tutorialSteps: Step[] = [
                 type colors and legend to identify them.
                 <br />
                 <br />
-                <b>Click the lasso tool at the top left of the plot.</b>
+                The <b>lasso tool</b> at the top left of the plot draws around cells; the hand tool
+                pans the plot. <b>Make sure the lasso tool is chosen.</b>
             </>
         ),
         title: 'From Cells to Genes',

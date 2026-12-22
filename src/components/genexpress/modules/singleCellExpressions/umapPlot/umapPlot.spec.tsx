@@ -297,7 +297,20 @@ describe('UmapPlot', () => {
         expect(onSelectionChange).toHaveBeenCalledWith([0, 1]);
     });
 
-    it('draws with a plain drag once the select tool is chosen, and Shift adds', async () => {
+    it('starts with the select tool chosen', async () => {
+        render(<UmapPlot data={baseData} onSelectionChange={vi.fn()} />);
+
+        expect(await screen.findByRole('button', { name: 'Select cells' })).toHaveAttribute(
+            'aria-pressed',
+            'true',
+        );
+        expect(screen.getByRole('button', { name: 'Pan' })).toHaveAttribute(
+            'aria-pressed',
+            'false',
+        );
+    });
+
+    it('draws with a plain drag with the select tool, and Shift adds', async () => {
         const onSelectionChange = vi.fn();
         const ref = createRef<UmapPlotHandle>();
 
@@ -314,7 +327,6 @@ describe('UmapPlot', () => {
             expect(element).toBeInstanceOf(HTMLCanvasElement);
             return element as HTMLCanvasElement;
         });
-        fireEvent.click(screen.getByRole('button', { name: 'Select cells' }));
 
         const drawAroundFirstCell = (shiftKey: boolean) => {
             fireEvent.mouseDown(canvas, { clientX: 0, clientY: 100, shiftKey });
@@ -349,6 +361,7 @@ describe('UmapPlot', () => {
         };
 
         // The pan tool doesn't select on a click, with or without Shift.
+        fireEvent.click(screen.getByRole('button', { name: 'Pan' }));
         click(40, 150);
         click(40, 150, true);
         expect(onSelectionChange).not.toHaveBeenCalled();
@@ -439,7 +452,7 @@ describe('UmapPlot', () => {
         expect(onSelectionChange).toHaveBeenCalledWith([2]);
     });
 
-    it('pans instead of selecting when shift is not held', async () => {
+    it('pans instead of selecting with the pan tool when shift is not held', async () => {
         const onSelectionChange = vi.fn();
         const ref = createRef<UmapPlotHandle>();
 
@@ -449,6 +462,7 @@ describe('UmapPlot', () => {
             expect(element).toBeInstanceOf(HTMLCanvasElement);
             return element as HTMLCanvasElement;
         });
+        fireEvent.click(screen.getByRole('button', { name: 'Pan' }));
 
         fireEvent.mouseDown(canvas, { clientX: 0, clientY: 0 });
         fireEvent.mouseMove(canvas, { clientX: 250, clientY: 200 });
