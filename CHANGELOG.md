@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## 1.5.3
+
+### Changed
+
+-   Single-Cell Expression: the Select cells tool comes before Pan, with a clearer lasso icon.
+
 ## 1.5.2
 
 ### Changed
