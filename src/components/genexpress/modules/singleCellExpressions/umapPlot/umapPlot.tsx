@@ -536,7 +536,7 @@ const UmapPlot = forwardRef<UmapPlotHandle, UmapPlotProps>(
         const [isDragging, setIsDragging] = useState(false);
         const [isBrushing, setIsBrushing] = useState(false);
         const brushRef = useRef<Lasso | null>(null);
-        const [tool, setTool] = useState<SelectionTool>('pan');
+        const [tool, setTool] = useState<SelectionTool>('select');
         const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
         const [lastTransform, setLastTransform] = useState<ViewTransform>({
             scale: 1,
