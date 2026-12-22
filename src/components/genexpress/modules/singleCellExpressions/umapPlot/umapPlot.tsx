@@ -269,23 +269,17 @@ const findCellAt = (points: ScatterPlotPoint[], x: number, y: number): ScatterPl
 
 const LassoIcon = (): ReactElement => (
     <SvgIcon fontSize="inherit" viewBox="0 0 24 24">
-        <ellipse
-            cx="12"
-            cy="9.5"
-            rx="9"
-            ry="6"
+        <g
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.8"
-            strokeDasharray="3.2 2.2"
-        />
-        <path
-            d="M7.5 14.8c-1.6 1.2-1.4 3.2.4 3.6 1.6.3 2.3 1.6 1.4 3.3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="2.3"
             strokeLinecap="round"
-        />
+            strokeLinejoin="round"
+        >
+            <ellipse cx="13" cy="8.5" rx="9" ry="6" transform="rotate(-15 13 8.5)" />
+            <path d="M8.6 14.4c-1.6 1.2-2.2 3-.6 3.9 1.4.8 1.3 2.4.1 3.6" />
+        </g>
+        <circle cx="8.6" cy="14.4" r="2.2" fill="currentColor" />
     </SvgIcon>
 );
 
@@ -1245,11 +1239,6 @@ const UmapPlot = forwardRef<UmapPlotHandle, UmapPlotProps>(
                             }}
                             aria-label="Mouse drag tool"
                         >
-                            <Tooltip title="Pan: drag to move the plot" placement="right">
-                                <ToggleButton value="pan" aria-label="Pan">
-                                    <PanToolOutlined fontSize="inherit" />
-                                </ToggleButton>
-                            </Tooltip>
                             <Tooltip
                                 title="Select cells: draw around them, or click one (Shift adds to the selection, Esc clears it)"
                                 placement="right"
@@ -1260,6 +1249,11 @@ const UmapPlot = forwardRef<UmapPlotHandle, UmapPlotProps>(
                                     data-tutorial="single-cell-select-tool"
                                 >
                                     <LassoIcon />
+                                </ToggleButton>
+                            </Tooltip>
+                            <Tooltip title="Pan: drag to move the plot" placement="right">
+                                <ToggleButton value="pan" aria-label="Pan">
+                                    <PanToolOutlined fontSize="inherit" />
                                 </ToggleButton>
                             </Tooltip>
                         </ToggleButtonGroup>
